@@ -56,7 +56,7 @@ class ErrorBoundary extends React.Component {
             </p>
 
             {/* Error Details (for development) */}
-            {process.env.NODE_ENV === 'development' && (
+            {import.meta.env.DEV && (
               <div className="mb-8 text-left bg-gray-100 p-4 rounded-xl overflow-auto max-h-48">
                 <p className="text-sm font-mono text-gray-700 whitespace-pre-wrap">
                   {this.state.error && this.state.error.toString()}

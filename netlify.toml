@@ -1,12 +1,17 @@
 # Netlify Configuration File
 [build]
   # Build command
-  command = "npm run build"
+  command = "npm ci && npm run build"
   
   # Directory with the built files
   publish = "dist"
+  
+  # Node version (optional - Netlify will auto-detect)
+  # [build.environment]
+  #   NODE_VERSION = "18"
 
 # Redirect rules for React Router (SPA)
+# This must come first before other redirects
 [[redirects]]
   from = "/*"
   to = "/index.html"
@@ -21,15 +26,21 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
-# Headers for static assets
+# Headers for static assets (JS, CSS, images)
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Headers for HTML files (no cache)
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
 # Environment variables (set these in Netlify dashboard)
-# VITE_SUPABASE_URL
-# VITE_SUPABASE_ANON_KEY
-# VITE_CASHFREE_APP_ID
-# VITE_CASHFREE_SECRET_KEY
+# VITE_SUPABASE_URL - Required
+# VITE_SUPABASE_ANON_KEY - Required
+# VITE_CASHFREE_APP_ID - Optional (if using payments)
+# VITE_CASHFREE_SECRET_KEY - Optional (if using payments)
 

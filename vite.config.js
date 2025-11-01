@@ -9,6 +9,11 @@ export default defineConfig({
     host: true
   },
   build: {
+    // Ensure proper build output
+    outDir: 'dist',
+    assetsDir: 'assets',
+    sourcemap: false,
+    minify: 'terser',
     rollupOptions: {
       output: {
         manualChunks: {
@@ -17,6 +22,12 @@ export default defineConfig({
         }
       }
     }
+  },
+  // Fix for Netlify deployment
+  base: '/',
+  define: {
+    // Ensure environment variables are available
+    'process.env': {}
   }
 })
 
